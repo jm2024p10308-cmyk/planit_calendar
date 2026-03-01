@@ -4,75 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --bg:#f3f8ff;
-  --card:#ffffff;
-  --blue1:#e8f1ff;
-  --blue2:#cfe2ff;
-  --blue3:#9fc5ff;
-  --text:#2c3442;
-  --muted:#7d8796;
-  --r:18px;
-  --shadow:0 10px 30px rgba(120,160,220,.18);
-}
-
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:var(--bg);
+  background:#ffffff;
   font-family:'Nunito',sans-serif;
-  color:var(--text);
+  color:#2c3442;
 }
-
 .app{
   max-width:420px;
   margin:auto;
-  padding:16px;
+  padding:14px;
   display:flex;
   flex-direction:column;
   gap:14px;
 }
 
-/* ── DDAY ── */
-.dday-card{
-  background:linear-gradient(135deg,var(--blue1),var(--blue2));
-  border-radius:var(--r);
-  padding:16px;
-  box-shadow:var(--shadow);
+/* 카드 */
+.card{
+  background:#ffffff;
+  border-radius:16px;
+  border:1px solid #e6eefc;
+  box-shadow:0 6px 18px rgba(120,160,220,.18);
+  padding:14px;
 }
+
+/* ── DDAY ── */
 .dday-item{
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  padding:10px 0;
-  border-bottom:1px solid rgba(255,255,255,.5);
+  padding:8px 0;
+  border-bottom:1px dashed #e6eefc;
 }
 .dday-item:last-child{border-bottom:none}
 .dday-name{font-weight:700}
 .dday-count{
   font-family:'DM Serif Display',serif;
-  font-size:20px;
+  color:#6fa8ff;
+  font-size:18px;
 }
 
 /* ── CALENDAR ── */
-.cal{
-  background:var(--card);
-  border-radius:var(--r);
-  box-shadow:var(--shadow);
-  padding:14px;
-}
-.cal-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:10px;
-}
 .cal-title{
   font-family:'DM Serif Display',serif;
-  font-size:20px;
+  font-size:18px;
+  margin-bottom:6px;
 }
 .cal-grid{
   display:grid;
@@ -85,38 +63,70 @@ body{
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:13px;
   cursor:pointer;
+  background:#f6f9ff;
 }
-.day.today{background:var(--blue3);color:white}
-.day.selected{background:var(--blue1);font-weight:700}
+.day.today{background:#9fc5ff;color:white}
+.day.selected{outline:2px solid #9fc5ff}
 
 /* ── TODO ── */
-.todo{
-  background:var(--card);
-  border-radius:var(--r);
-  box-shadow:var(--shadow);
-  padding:14px;
-}
-.todo h3{
-  font-family:'DM Serif Display',serif;
-  font-size:18px;
-  margin-bottom:8px;
-}
 .todo-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
   padding:10px 12px;
-  background:var(--blue1);
-  border-radius:12px;
+  background:#f0f6ff;
+  border-radius:10px;
   margin-bottom:6px;
-  font-size:14px;
+  cursor:pointer;
+  transition:all .15s;
 }
-.add-btn{
+.todo-item.done{
+  background:#f7f9fc;
+  opacity:.6;
+}
+.todo-check{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  border:2px solid #9fc5ff;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  color:white;
+}
+.todo-item.done .todo-check{
+  background:#9fc5ff;
+}
+.todo-text{
+  font-size:14px;
+  font-weight:600;
+}
+.todo-item.done .todo-text{
+  text-decoration:line-through;
+  color:#9aa5b5;
+}
+
+/* 입력 */
+.todo-add{
+  display:flex;
+  gap:6px;
   margin-top:8px;
-  width:100%;
-  padding:12px;
+}
+.todo-add input{
+  flex:1;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid #dbe7ff;
+  background:#f6f9ff;
+}
+.todo-add button{
+  padding:8px 12px;
   border:none;
-  border-radius:14px;
-  background:var(--blue3);
+  border-radius:10px;
+  background:#6fa8ff;
   color:white;
   font-weight:700;
 }
@@ -127,25 +137,24 @@ body{
 <div class="app">
 
   <!-- DDAY -->
-  <div class="dday-card" id="ddayList"></div>
+  <div class="card">
+    <div id="ddayList"></div>
+  </div>
 
   <!-- CALENDAR -->
-  <div class="cal">
-    <div class="cal-header">
-      <div class="cal-title" id="monthTitle"></div>
-      <div>
-        <button onclick="moveMonth(-1)">‹</button>
-        <button onclick="moveMonth(1)">›</button>
-      </div>
-    </div>
+  <div class="card">
+    <div class="cal-title" id="monthTitle"></div>
     <div class="cal-grid" id="calendar"></div>
   </div>
 
   <!-- TODO -->
-  <div class="todo">
-    <h3 id="todoTitle"></h3>
+  <div class="card">
+    <div class="cal-title" id="todoTitle"></div>
     <div id="todoList"></div>
-    <button class="add-btn" onclick="addTodo()">+ 할 일 추가</button>
+    <div class="todo-add">
+      <input id="todoInput" placeholder="할 일 입력">
+      <button onclick="addTodo()">+</button>
+    </div>
   </div>
 
 </div>
@@ -155,72 +164,53 @@ const today=new Date();
 let y=today.getFullYear(),m=today.getMonth();
 let selected=format(today);
 
-let ddays=JSON.parse(localStorage.getItem('ddays')||'[]');
 let todos=JSON.parse(localStorage.getItem('todos')||'{}');
 
-function format(d){
-  return d.toISOString().split('T')[0];
-}
-function diff(date){
-  const t=new Date(date);
-  const n=new Date(today.getFullYear(),today.getMonth(),today.getDate());
-  return Math.round((t-n)/86400000);
-}
-
-/* DDAY */
-function renderDday(){
-  const el=document.getElementById('ddayList');
-  el.innerHTML='';
-  ddays.sort((a,b)=>diff(a.date)-diff(b.date));
-  ddays.forEach(d=>{
-    const n=diff(d.date);
-    const label=n===0?'D-DAY':n>0?`D-${n}`:`D+${Math.abs(n)}`;
-    el.innerHTML+=`
-      <div class="dday-item">
-        <div class="dday-name">${d.name}</div>
-        <div class="dday-count">${label}</div>
-      </div>`;
-  });
-}
+function format(d){return d.toISOString().split('T')[0];}
 
 /* CALENDAR */
 function renderCal(){
-  document.getElementById('monthTitle').textContent=
-    `${y}.${String(m+1).padStart(2,'0')}`;
-  const c=document.getElementById('calendar');
-  c.innerHTML='';
+  monthTitle.textContent=`${y}.${String(m+1).padStart(2,'0')}`;
+  calendar.innerHTML='';
   const last=new Date(y,m+1,0).getDate();
   for(let i=1;i<=last;i++){
     const key=`${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
     const cls=['day'];
     if(key===format(today))cls.push('today');
     if(key===selected)cls.push('selected');
-    c.innerHTML+=`<div class="${cls.join(' ')}" onclick="select('${key}')">${i}</div>`;
+    calendar.innerHTML+=`<div class="${cls.join(' ')}" onclick="select('${key}')">${i}</div>`;
   }
 }
-function moveMonth(d){m+=d;if(m<0){m=11;y--}if(m>11){m=0;y++}renderCal();}
+function select(k){selected=k;renderTodo();renderCal();}
 
 /* TODO */
-function select(k){selected=k;renderTodo();renderCal();}
 function renderTodo(){
-  document.getElementById('todoTitle').textContent=selected;
-  const l=document.getElementById('todoList');
-  l.innerHTML='';
-  (todos[selected]||[]).forEach(t=>{
-    l.innerHTML+=`<div class="todo-item">${t}</div>`;
+  todoTitle.textContent=selected;
+  todoList.innerHTML='';
+  (todos[selected]||[]).forEach((t,i)=>{
+    todoList.innerHTML+=`
+      <div class="todo-item ${t.done?'done':''}" onclick="toggleTodo(${i})">
+        <div class="todo-check">${t.done?'✓':''}</div>
+        <div class="todo-text">${t.text}</div>
+      </div>`;
   });
 }
 function addTodo(){
-  const t=prompt('할 일 입력');
+  const t=todoInput.value.trim();
   if(!t)return;
   if(!todos[selected])todos[selected]=[];
-  todos[selected].push(t);
+  todos[selected].push({text:t,done:false});
+  localStorage.setItem('todos',JSON.stringify(todos));
+  todoInput.value='';
+  renderTodo();
+}
+function toggleTodo(i){
+  todos[selected][i].done=!todos[selected][i].done;
   localStorage.setItem('todos',JSON.stringify(todos));
   renderTodo();
 }
 
 /* INIT */
-renderDday();
 renderCal();
 renderTodo();
 </script>
